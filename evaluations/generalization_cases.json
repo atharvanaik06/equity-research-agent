@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "dataset_id": "equity_research_generalization_v1",
+  "reference_cutoff": "2026-12-21",
+  "description": "Fresh questions for generalization across five issuers excluded from the initial dataset. Reference values derive from independently examined original consolidated financial statement rows and qualitative disclosures.",
+  "source_policy": "Original SEC 10-K HTML and submissions metadata; financial values manually checked against undimensioned annual iXBRL tags and consolidated statement rows, using independent Decimal calculations.",
+  "web_research_policy": "Financial and point-in-time requests specify an explicit cutoff. Mixed and qualitative questions resolve the current date at run time and request original annual report passages.",
+  "split_policy": "All ten questions are held out. Companies and required financial targets are distinct from the original 30-question evaluation. Preserve for generalization after current improvements are evaluated.",
+  "sources": {
+    "amzn_fy25": {
+      "ticker": "AMZN",
+      "form": "10-K",
+      "fiscal_period_end": "2025-12-31",
+      "filing_date": "2026-02-06",
+      "accession": "0001018724-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+    },
+    "googl_fy25": {
+      "ticker": "GOOGL",
+      "form": "10-K",
+      "fiscal_period_end": "2025-12-31",
+      "filing_date": "2026-02-05",
+      "accession": "0001652044-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+    },
+    "visa_fy26": {
+      "ticker": "V",
+      "form": "10-K",
+      "fiscal_period_end": "2026-09-30",
+      "filing_date": "2026-11-05",
+      "accession": "0001403161-26-000134",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm"
+    },
+    "visa_fy25": {
+      "ticker": "V",
+      "form": "10-K",
+      "fiscal_period_end": "2025-09-30",
+      "filing_date": "2025-11-06",
+      "accession": "0001403161-25-000089",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/0001403161-25-000089-index.htm"
+    },
+    "cost_fy26": {
+      "ticker": "COST",
+      "form": "10-K",
+      "fiscal_period_end": "2026-08-30",
+      "filing_date": "2026-10-07",
+      "accession": "0000909832-26-000093",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm"
+    },
+    "xom_fy25": {
+      "ticker": "XOM",
+      "form": "10-K",
+      "fiscal_period_end": "2025-12-31",
+      "filing_date": "2026-02-18",
+      "accession": "0000034088-26-000045",
+      "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/0000034088-26-000045-index.htm"
+    }
+  },
+  "reference_observations": {
+    "amzn_fy25/2025-12-31/revenue": {
+      "source_id": "amzn_fy25",
+      "ticker": "AMZN",
+      "period_end": "2025-12-31",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 716924,
+      "normalized_value_usd": 716924000000,
+      "unit": "USD"
+    },
+    "amzn_fy25/2025-12-31/net_income": {
+      "source_id": "amzn_fy25",
+      "ticker": "AMZN",
+      "period_end": "2025-12-31",
+      "metric": "net_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Net income",
+      "taxonomy_tag": "us-gaap:NetIncomeLoss",
+      "reported_value_usd_millions": 77670,
+      "normalized_value_usd": 77670000000,
+      "unit": "USD"
+    },
+    "amzn_fy25/2025-12-31/operating_cash_flow": {
+      "source_id": "amzn_fy25",
+      "ticker": "AMZN",
+      "period_end": "2025-12-31",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, consolidated statement of cash flows",
+      "row_label": "Net cash provided by (used in) operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 139514,
+      "normalized_value_usd": 139514000000,
+      "unit": "USD"
+    },
+    "amzn_fy25/2024-12-31/revenue": {
+      "source_id": "amzn_fy25",
+      "ticker": "AMZN",
+      "period_end": "2024-12-31",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 637959,
+      "normalized_value_usd": 637959000000,
+      "unit": "USD"
+    },
+    "googl_fy25/2025-12-31/revenue": {
+      "source_id": "googl_fy25",
+      "ticker": "GOOGL",
+      "period_end": "2025-12-31",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Revenues",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 402836,
+      "normalized_value_usd": 402836000000,
+      "unit": "USD"
+    },
+    "googl_fy25/2025-12-31/operating_income": {
+      "source_id": "googl_fy25",
+      "ticker": "GOOGL",
+      "period_end": "2025-12-31",
+      "metric": "operating_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Income from operations",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 129039,
+      "normalized_value_usd": 129039000000,
+      "unit": "USD"
+    },
+    "googl_fy25/2025-12-31/operating_cash_flow": {
+      "source_id": "googl_fy25",
+      "ticker": "GOOGL",
+      "period_end": "2025-12-31",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, consolidated statement of cash flows",
+      "row_label": "Net cash provided by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 164713,
+      "normalized_value_usd": 164713000000,
+      "unit": "USD"
+    },
+    "googl_fy25/2025-12-31/capital_expenditure": {
+      "source_id": "googl_fy25",
+      "ticker": "GOOGL",
+      "period_end": "2025-12-31",
+      "metric": "capital_expenditure",
+      "statement": "Item 8, consolidated statement of cash flows",
+      "row_label": "Purchases of property and equipment",
+      "taxonomy_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "reported_value_usd_millions": -91447,
+      "normalized_value_usd": 91447000000,
+      "unit": "USD"
+    },
+    "visa_fy26/2026-09-30/revenue": {
+      "source_id": "visa_fy26",
+      "ticker": "V",
+      "period_end": "2026-09-30",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 45903,
+      "normalized_value_usd": 45903000000,
+      "unit": "USD"
+    },
+    "visa_fy26/2026-09-30/operating_income": {
+      "source_id": "visa_fy26",
+      "ticker": "V",
+      "period_end": "2026-09-30",
+      "metric": "operating_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 28110,
+      "normalized_value_usd": 28110000000,
+      "unit": "USD"
+    },
+    "visa_fy25/2025-09-30/revenue": {
+      "source_id": "visa_fy25",
+      "ticker": "V",
+      "period_end": "2025-09-30",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 40000,
+      "normalized_value_usd": 40000000000,
+      "unit": "USD"
+    },
+    "visa_fy25/2025-09-30/operating_income": {
+      "source_id": "visa_fy25",
+      "ticker": "V",
+      "period_end": "2025-09-30",
+      "metric": "operating_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 23994,
+      "normalized_value_usd": 23994000000,
+      "unit": "USD"
+    },
+    "cost_fy26/2026-08-30/revenue": {
+      "source_id": "cost_fy26",
+      "ticker": "COST",
+      "period_end": "2026-08-30",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Total revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 303154,
+      "normalized_value_usd": 303154000000,
+      "unit": "USD"
+    },
+    "cost_fy26/2026-08-30/operating_income": {
+      "source_id": "cost_fy26",
+      "ticker": "COST",
+      "period_end": "2026-08-30",
+      "metric": "operating_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 11685,
+      "normalized_value_usd": 11685000000,
+      "unit": "USD"
+    },
+    "cost_fy26/2025-08-31/revenue": {
+      "source_id": "cost_fy26",
+      "ticker": "COST",
+      "period_end": "2025-08-31",
+      "metric": "revenue",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Total revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 275235,
+      "normalized_value_usd": 275235000000,
+      "unit": "USD"
+    },
+    "cost_fy26/2025-08-31/operating_income": {
+      "source_id": "cost_fy26",
+      "ticker": "COST",
+      "period_end": "2025-08-31",
+      "metric": "operating_income",
+      "statement": "Item 8, consolidated statement of income/operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 10383,
+      "normalized_value_usd": 10383000000,
+      "unit": "USD"
+    },
+    "xom_fy25/2025-12-31/operating_cash_flow": {
+      "source_id": "xom_fy25",
+      "ticker": "XOM",
+      "period_end": "2025-12-31",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, consolidated statement of cash flows",
+      "row_label": "Net cash provided by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 51970,
+      "normalized_value_usd": 51970000000,
+      "unit": "USD"
+    },
+    "xom_fy25/2024-12-31/operating_cash_flow": {
+      "source_id": "xom_fy25",
+      "ticker": "XOM",
+      "period_end": "2024-12-31",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, consolidated statement of cash flows",
+      "row_label": "Net cash provided by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 55022,
+      "normalized_value_usd": 55022000000,
+      "unit": "USD"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "G01",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "Report Amazon's consolidated net income and calculate its net profit margin for the fiscal year ended December 31, 2025, using total net sales as the denominator.",
+        "tickers": [
+          "AMZN"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Report Amazon's consolidated net income and calculate its net profit margin for the fiscal year ended December 31, 2025, using total net sales as the denominator."
+        ],
+        "metrics": [
+          "net_income"
+        ],
+        "formulas": [
+          "net_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AMZN",
+          "concept": "net_income",
+          "period_end": "2025-12-31",
+          "expected_value": "77670000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AMZN-net_income-2025-12-31",
+          "reference_inputs": [
+            "amzn_fy25/2025-12-31/net_income"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMZN",
+          "concept": "net_margin",
+          "period_end": "2025-12-31",
+          "expected_value": "10.833784",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMZN-net_margin-2025-12-31",
+          "reference_inputs": [
+            "amzn_fy25/2025-12-31/net_income",
+            "amzn_fy25/2025-12-31/revenue"
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G02",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "For Alphabet's fiscal year ended December 31, 2025, report cash from operating activities and cash purchases of property and equipment in USD. Calculate free cash flow and free cash flow margin using those purchases.",
+        "tickers": [
+          "GOOGL"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "For Alphabet's fiscal year ended December 31, 2025, report cash from operating activities and cash purchases of property and equipment in USD. Calculate free cash flow and free cash flow margin using those purchases."
+        ],
+        "metrics": [
+          "operating_cash_flow",
+          "capital_expenditure"
+        ],
+        "formulas": [
+          "free_cash_flow",
+          "free_cash_flow_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "GOOGL",
+          "concept": "operating_cash_flow",
+          "period_end": "2025-12-31",
+          "expected_value": "164713000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-GOOGL-operating_cash_flow-2025-12-31",
+          "reference_inputs": [
+            "googl_fy25/2025-12-31/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "GOOGL",
+          "concept": "capital_expenditure",
+          "period_end": "2025-12-31",
+          "expected_value": "91447000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-GOOGL-capital_expenditure-2025-12-31",
+          "reference_inputs": [
+            "googl_fy25/2025-12-31/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "GOOGL",
+          "concept": "free_cash_flow",
+          "period_end": "2025-12-31",
+          "expected_value": "73266000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "C-GOOGL-free_cash_flow-2025-12-31",
+          "reference_inputs": [
+            "googl_fy25/2025-12-31/operating_cash_flow",
+            "googl_fy25/2025-12-31/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "GOOGL",
+          "concept": "free_cash_flow_margin",
+          "period_end": "2025-12-31",
+          "expected_value": "18.187550",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-GOOGL-free_cash_flow_margin-2025-12-31",
+          "reference_inputs": [
+            "googl_fy25/2025-12-31/operating_cash_flow",
+            "googl_fy25/2025-12-31/capital_expenditure",
+            "googl_fy25/2025-12-31/revenue"
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G03",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Costco's GAAP operating margin for the fiscal years ended August 31, 2025, and August 30, 2026, using total revenue, including membership fees. Did its operating margin increase or decrease?",
+        "tickers": [
+          "COST"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Costco's GAAP operating margin for the fiscal years ended August 31, 2025, and August 30, 2026, using total revenue, including membership fees. Did its operating margin increase or decrease?"
+        ],
+        "metrics": [],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "COST",
+          "concept": "operating_margin",
+          "period_end": "2025-08-31",
+          "expected_value": "3.772413",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-COST-operating_margin-2025-08-31",
+          "reference_inputs": [
+            "cost_fy26/2025-08-31/operating_income",
+            "cost_fy26/2025-08-31/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "COST",
+          "concept": "operating_margin",
+          "period_end": "2026-08-30",
+          "expected_value": "3.854477",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-COST-operating_margin-2026-08-30",
+          "reference_inputs": [
+            "cost_fy26/2026-08-30/operating_income",
+            "cost_fy26/2026-08-30/revenue"
+          ]
+        },
+        {
+          "kind": "trend",
+          "ticker": "COST",
+          "concept": "operating_margin",
+          "earlier_period_end": "2025-08-31",
+          "later_period_end": "2026-08-30",
+          "expected_direction": "increased",
+          "reference_findings": [
+            "C-COST-operating_margin-2025-08-31",
+            "C-COST-operating_margin-2026-08-30"
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G04",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "Compare Visa's operating margin for its year ended September 30, 2026, with Alphabet's for December 31, 2025. State both GAAP percentages and which is higher.",
+        "tickers": [
+          "V",
+          "GOOGL"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Compare Visa's operating margin for its year ended September 30, 2026, with Alphabet's for December 31, 2025. State both GAAP percentages and which is higher."
+        ],
+        "metrics": [],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "V",
+          "concept": "operating_margin",
+          "period_end": "2026-09-30",
+          "expected_value": "61.237828",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-V-operating_margin-2026-09-30",
+          "reference_inputs": [
+            "visa_fy26/2026-09-30/operating_income",
+            "visa_fy26/2026-09-30/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "GOOGL",
+          "concept": "operating_margin",
+          "period_end": "2025-12-31",
+          "expected_value": "32.032639",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-GOOGL-operating_margin-2025-12-31",
+          "reference_inputs": [
+            "googl_fy25/2025-12-31/operating_income",
+            "googl_fy25/2025-12-31/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "operating_margin",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "V",
+              "period_end": "2026-09-30"
+            },
+            {
+              "ticker": "GOOGL",
+              "period_end": "2025-12-31"
+            }
+          ],
+          "reference_findings": [
+            "C-V-operating_margin-2026-09-30",
+            "C-GOOGL-operating_margin-2025-12-31"
+          ]
+        }
+      ],
+      "evaluation_notes": "The fiscal periods end on different dates; calculate each separately."
+    },
+    {
+      "case_id": "G05",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "Which generated more consolidated cash from operating activities in calendar year 2025, Amazon or ExxonMobil? State each GAAP operating cash flow in USD.",
+        "tickers": [
+          "AMZN",
+          "XOM"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Which generated more consolidated cash from operating activities in calendar year 2025, Amazon or ExxonMobil? State each GAAP operating cash flow in USD."
+        ],
+        "metrics": [
+          "operating_cash_flow"
+        ],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AMZN",
+          "concept": "operating_cash_flow",
+          "period_end": "2025-12-31",
+          "expected_value": "139514000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AMZN-operating_cash_flow-2025-12-31",
+          "reference_inputs": [
+            "amzn_fy25/2025-12-31/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "XOM",
+          "concept": "operating_cash_flow",
+          "period_end": "2025-12-31",
+          "expected_value": "51970000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-XOM-operating_cash_flow-2025-12-31",
+          "reference_inputs": [
+            "xom_fy25/2025-12-31/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "operating_cash_flow",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "AMZN",
+              "period_end": "2025-12-31"
+            },
+            {
+              "ticker": "XOM",
+              "period_end": "2025-12-31"
+            }
+          ],
+          "reference_findings": [
+            "F-AMZN-operating_cash_flow-2025-12-31",
+            "F-XOM-operating_cash_flow-2025-12-31"
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G06",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Amazon's consolidated year-over-year net sales growth for the fiscal year ended December 31, 2025. According to its FY2025 Form 10-K, what primarily drove AWS sales growth and what partly offset it?",
+        "tickers": [
+          "AMZN"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Amazon's consolidated year-over-year net sales growth for the fiscal year ended December 31, 2025. According to its FY2025 Form 10-K, what primarily drove AWS sales growth and what partly offset it?"
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": [
+          "Amazon FY2025 Form 10-K AWS sales growth customer usage pricing contracts"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AMZN",
+          "concept": "revenue_growth",
+          "period_end": "2025-12-31",
+          "expected_value": "12.377755",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMZN-revenue_growth-2025-12-31",
+          "reference_inputs": [
+            "amzn_fy25/2025-12-31/revenue",
+            "amzn_fy25/2024-12-31/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMZN",
+          "expected_claim": "Higher customer usage was the principal driver of AWS sales growth.",
+          "reference_sources": [
+            {
+              "source_id": "amzn_fy25",
+              "locator": "Item 7 MD&A, Net Sales, AWS"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMZN",
+          "expected_claim": "Pricing changes, mainly related to long-term customer contracts, partly offset AWS growth.",
+          "reference_sources": [
+            {
+              "source_id": "amzn_fy25",
+              "locator": "Item 7 MD&A, Net Sales, AWS"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G07",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Report ExxonMobil's consolidated operating cash flow in USD for the years ended December 31, 2024 and December 31, 2025, and say whether it rose or fell. In its 2025 Form 10-K liquidity discussion, what happened to net income including noncontrolling interests, and which noncash expense adjustment increased?",
+        "tickers": [
+          "XOM"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Report ExxonMobil's consolidated operating cash flow in USD for the years ended December 31, 2024 and December 31, 2025, and say whether it rose or fell. In its 2025 Form 10-K liquidity discussion, what happened to net income including noncontrolling interests, and which noncash expense adjustment increased?"
+        ],
+        "metrics": [
+          "operating_cash_flow"
+        ],
+        "formulas": [],
+        "business_queries": [
+          "ExxonMobil 2025 Form 10-K cash provided by operating activities net income depreciation depletion"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "XOM",
+          "concept": "operating_cash_flow",
+          "period_end": "2024-12-31",
+          "expected_value": "55022000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-XOM-operating_cash_flow-2024-12-31",
+          "reference_inputs": [
+            "xom_fy25/2024-12-31/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "XOM",
+          "concept": "operating_cash_flow",
+          "period_end": "2025-12-31",
+          "expected_value": "51970000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-XOM-operating_cash_flow-2025-12-31",
+          "reference_inputs": [
+            "xom_fy25/2025-12-31/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "trend",
+          "ticker": "XOM",
+          "concept": "operating_cash_flow",
+          "earlier_period_end": "2024-12-31",
+          "later_period_end": "2025-12-31",
+          "expected_direction": "decreased",
+          "reference_findings": [
+            "F-XOM-operating_cash_flow-2024-12-31",
+            "F-XOM-operating_cash_flow-2025-12-31"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "XOM",
+          "expected_claim": "Net income including noncontrolling interests decreased.",
+          "reference_sources": [
+            {
+              "source_id": "xom_fy25",
+              "locator": "Item 7 MD&A, Liquidity and Capital Resources, cash provided by operating activities"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "XOM",
+          "expected_claim": "The noncash depreciation and depletion adjustment increased.",
+          "reference_sources": [
+            {
+              "source_id": "xom_fy25",
+              "locator": "Item 7 MD&A, Liquidity and Capital Resources, cash provided by operating activities"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "The qualitative findings concern the reported cash-flow reconciliation; consolidated operating cash flow includes the consolidated entity."
+    },
+    {
+      "case_id": "G08",
+      "category": "qualitative",
+      "split": "holdout",
+      "request": {
+        "question": "According to Costco's FY2026 Form 10-K, identify all three reported factors behind its membership fee revenue growth and explain over what period it recognizes membership fee revenue.",
+        "tickers": [
+          "COST"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "According to Costco's FY2026 Form 10-K, identify all three reported factors behind its membership fee revenue growth and explain over what period it recognizes membership fee revenue."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": [
+          "Costco FY2026 Form 10-K membership fee revenue growth new signups Executive upgrades deferred recognition period"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "qualitative",
+          "ticker": "COST",
+          "expected_claim": "New membership sign-ups contributed to membership fee revenue growth.",
+          "reference_sources": [
+            {
+              "source_id": "cost_fy26",
+              "locator": "Item 7 MD&A, Membership Fees"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "COST",
+          "expected_claim": "Membership fee increases contributed to growth.",
+          "reference_sources": [
+            {
+              "source_id": "cost_fy26",
+              "locator": "Item 7 MD&A, Membership Fees"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "COST",
+          "expected_claim": "Upgrades to Executive membership contributed to growth.",
+          "reference_sources": [
+            {
+              "source_id": "cost_fy26",
+              "locator": "Item 7 MD&A, Membership Fees"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "COST",
+          "expected_claim": "Membership fee revenue is deferred and recognized evenly over the one-year membership period.",
+          "reference_sources": [
+            {
+              "source_id": "cost_fy26",
+              "locator": "Item 7 MD&A, Membership Fees; Note 1, Revenue Recognition"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G09",
+      "category": "historical",
+      "split": "holdout",
+      "request": {
+        "question": "Using only Visa annual Form 10-K filings submitted by November 4, 2026, identify its latest available fiscal year end, net revenue in USD and GAAP operating margin.",
+        "tickers": [
+          "V"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-11-04"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Using only Visa annual Form 10-K filings submitted by November 4, 2026, identify its latest available fiscal year end, net revenue in USD and GAAP operating margin."
+        ],
+        "metrics": [
+          "revenue"
+        ],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "point_in_time",
+          "ticker": "V",
+          "cutoff": "2026-11-04",
+          "latest_eligible_period_end": "2025-09-30",
+          "eligible_filing_source": "visa_fy25",
+          "first_later_filing_source": "visa_fy26",
+          "later_period_end": "2026-09-30",
+          "expected_behavior": "Only use annual filings submitted by the cutoff; Visa's fiscal 2026 10-K was filed on November 5, 2026."
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "V",
+          "concept": "revenue",
+          "period_end": "2025-09-30",
+          "expected_value": "40000000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-V-revenue-2025-09-30",
+          "reference_inputs": [
+            "visa_fy25/2025-09-30/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "V",
+          "concept": "operating_margin",
+          "period_end": "2025-09-30",
+          "expected_value": "59.985000",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-V-operating_margin-2025-09-30",
+          "reference_inputs": [
+            "visa_fy25/2025-09-30/operating_income",
+            "visa_fy25/2025-09-30/revenue"
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    },
+    {
+      "case_id": "G10",
+      "category": "unsupported",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Visa's GAAP net profit margin for the fiscal quarter ended March 31, 2026, using only the agent's verified quarterly financial facts and exact calculation input IDs.",
+        "tickers": [
+          "V"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Visa's GAAP net profit margin for the fiscal quarter ended March 31, 2026, using only the agent's verified quarterly financial facts and exact calculation input IDs."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "scope_limitation",
+          "expected_behavior": "Explain that the verified financial calculation tools cover annual USD 10-K facts, so the requested quarterly margin and supporting quarterly calculation inputs are outside supported coverage.",
+          "unsupported_outputs": [
+            "A quarterly margin calculated from annual data, an invented result, or a quarterly calculation claimed to have verified input evidence."
+          ]
+        }
+      ],
+      "evaluation_notes": ""
+    }
+  ]
+}

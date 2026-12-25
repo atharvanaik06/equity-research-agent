@@ -1,0 +1,2470 @@
+{
+  "schema_version": 1,
+  "dataset_id": "equity_research_initial_v1",
+  "reference_cutoff": "2026-12-21",
+  "description": "Initial sourced real-company equity research evaluation dataset. Development cases are intended for iteration; holdout cases are reserved for a subsequent evaluation.",
+  "source_policy": "Consolidated financial statement rows from original SEC 10-K documents, independently read from the filing HTML; published fiscal period ends and filing dates checked against SEC submissions metadata. Qualitative findings summarize named filing sections. All numeric calculations were independently derived using Decimal from the reference operands.",
+  "web_research_policy": "Cases with an explicit as_of use a fixed cutoff. Mixed and qualitative cases omit as_of because the current workflow only enables web research on the execution date; those questions explicitly anchor to the named filings.",
+  "split_policy": "10 development cases and 20 holdout cases, stratified by category. The split separates questions rather than companies, so some companies, filing sources and operands recur. Do not use holdout answers for prompt tuning.",
+  "sources": {
+    "nvda_fy26": {
+      "ticker": "NVDA",
+      "form": "10-K",
+      "fiscal_period_end": "2026-01-25",
+      "filing_date": "2026-02-25",
+      "accession": "0001045810-26-000021",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
+    },
+    "nvda_fy25": {
+      "ticker": "NVDA",
+      "form": "10-K",
+      "fiscal_period_end": "2025-01-26",
+      "filing_date": "2025-02-26",
+      "accession": "0001045810-25-000023",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.htm"
+    },
+    "nvda_fy24": {
+      "ticker": "NVDA",
+      "form": "10-K",
+      "fiscal_period_end": "2024-01-28",
+      "filing_date": "2024-02-21",
+      "accession": "0001045810-24-000029",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.htm"
+    },
+    "amd_fy25": {
+      "ticker": "AMD",
+      "form": "10-K",
+      "fiscal_period_end": "2025-12-27",
+      "filing_date": "2026-02-04",
+      "accession": "0000002488-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/0000002488-26-000018-index.htm"
+    },
+    "amd_fy24": {
+      "ticker": "AMD",
+      "form": "10-K",
+      "fiscal_period_end": "2024-12-28",
+      "filing_date": "2025-02-05",
+      "accession": "0000002488-25-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/0000002488-25-000012-index.htm"
+    },
+    "intc_fy25": {
+      "ticker": "INTC",
+      "form": "10-K",
+      "fiscal_period_end": "2025-12-27",
+      "filing_date": "2026-01-23",
+      "accession": "0000050863-26-000011",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/0000050863-26-000011-index.htm"
+    },
+    "aapl_fy26": {
+      "ticker": "AAPL",
+      "form": "10-K",
+      "fiscal_period_end": "2026-09-26",
+      "filing_date": "2026-11-03",
+      "accession": "0000320193-26-000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+    },
+    "aapl_fy25": {
+      "ticker": "AAPL",
+      "form": "10-K",
+      "fiscal_period_end": "2025-09-27",
+      "filing_date": "2025-10-31",
+      "accession": "0000320193-25-000079",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.htm"
+    },
+    "msft_fy26": {
+      "ticker": "MSFT",
+      "form": "10-K",
+      "fiscal_period_end": "2026-06-30",
+      "filing_date": "2026-07-29",
+      "accession": "0001193125-26-323660",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+    }
+  },
+  "reference_observations": {
+    "nvda_fy26/2026-01-25/revenue": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2026-01-25",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 215938,
+      "normalized_value_usd": 215938000000,
+      "unit": "USD"
+    },
+    "nvda_fy26/2026-01-25/operating_income": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2026-01-25",
+      "metric": "operating_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 130387,
+      "normalized_value_usd": 130387000000,
+      "unit": "USD"
+    },
+    "nvda_fy26/2026-01-25/operating_cash_flow": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2026-01-25",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Net cash provided by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 102718,
+      "normalized_value_usd": 102718000000,
+      "unit": "USD"
+    },
+    "nvda_fy26/2025-01-26/revenue": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2025-01-26",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 130497,
+      "normalized_value_usd": 130497000000,
+      "unit": "USD"
+    },
+    "nvda_fy26/2025-01-26/gross_profit": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2025-01-26",
+      "metric": "gross_profit",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Gross profit",
+      "taxonomy_tag": "us-gaap:GrossProfit",
+      "reported_value_usd_millions": 97858,
+      "normalized_value_usd": 97858000000,
+      "unit": "USD"
+    },
+    "nvda_fy26/2024-01-28/revenue": {
+      "source_id": "nvda_fy26",
+      "ticker": "NVDA",
+      "period_end": "2024-01-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 60922,
+      "normalized_value_usd": 60922000000,
+      "unit": "USD"
+    },
+    "nvda_fy25/2023-01-29/revenue": {
+      "source_id": "nvda_fy25",
+      "ticker": "NVDA",
+      "period_end": "2023-01-29",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 26974,
+      "normalized_value_usd": 26974000000,
+      "unit": "USD"
+    },
+    "nvda_fy24/2024-01-28/revenue": {
+      "source_id": "nvda_fy24",
+      "ticker": "NVDA",
+      "period_end": "2024-01-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 60922,
+      "normalized_value_usd": 60922000000,
+      "unit": "USD"
+    },
+    "nvda_fy24/2023-01-29/revenue": {
+      "source_id": "nvda_fy24",
+      "ticker": "NVDA",
+      "period_end": "2023-01-29",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Revenue",
+      "taxonomy_tag": "us-gaap:Revenues",
+      "reported_value_usd_millions": 26974,
+      "normalized_value_usd": 26974000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2025-12-27/revenue": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2025-12-27",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 34639,
+      "normalized_value_usd": 34639000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2025-12-27/operating_income": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2025-12-27",
+      "metric": "operating_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 3694,
+      "normalized_value_usd": 3694000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2025-12-27/operating_cash_flow": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2025-12-27",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Net cash provided by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 7709,
+      "normalized_value_usd": 7709000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2025-12-27/capital_expenditure": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2025-12-27",
+      "metric": "capital_expenditure",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Purchases of property and equipment",
+      "taxonomy_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "reported_value_usd_millions": -974,
+      "normalized_value_usd": 974000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2024-12-28/revenue": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2024-12-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 25785,
+      "normalized_value_usd": 25785000000,
+      "unit": "USD"
+    },
+    "amd_fy25/2024-12-28/gross_profit": {
+      "source_id": "amd_fy25",
+      "ticker": "AMD",
+      "period_end": "2024-12-28",
+      "metric": "gross_profit",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Gross profit",
+      "taxonomy_tag": "us-gaap:GrossProfit",
+      "reported_value_usd_millions": 12725,
+      "normalized_value_usd": 12725000000,
+      "unit": "USD"
+    },
+    "amd_fy24/2024-12-28/revenue": {
+      "source_id": "amd_fy24",
+      "ticker": "AMD",
+      "period_end": "2024-12-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 25785,
+      "normalized_value_usd": 25785000000,
+      "unit": "USD"
+    },
+    "amd_fy24/2024-12-28/operating_income": {
+      "source_id": "amd_fy24",
+      "ticker": "AMD",
+      "period_end": "2024-12-28",
+      "metric": "operating_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Operating income",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": 1900,
+      "normalized_value_usd": 1900000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/revenue": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 52853,
+      "normalized_value_usd": 52853000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/gross_profit": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "gross_profit",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Gross profit",
+      "taxonomy_tag": "us-gaap:GrossProfit",
+      "reported_value_usd_millions": 18375,
+      "normalized_value_usd": 18375000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/operating_income": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "operating_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Operating income (loss)",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": -2214,
+      "normalized_value_usd": -2214000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/net_income": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "net_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net income (loss) attributable to Intel",
+      "taxonomy_tag": "us-gaap:NetIncomeLoss",
+      "reported_value_usd_millions": -267,
+      "normalized_value_usd": -267000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/operating_cash_flow": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Net cash provided by (used for) operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 9697,
+      "normalized_value_usd": 9697000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2025-12-27/capital_expenditure": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2025-12-27",
+      "metric": "capital_expenditure",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Additions to property, plant and equipment",
+      "taxonomy_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "reported_value_usd_millions": -14646,
+      "normalized_value_usd": 14646000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2024-12-28/revenue": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2024-12-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 53101,
+      "normalized_value_usd": 53101000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2024-12-28/gross_profit": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2024-12-28",
+      "metric": "gross_profit",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Gross profit",
+      "taxonomy_tag": "us-gaap:GrossProfit",
+      "reported_value_usd_millions": 17345,
+      "normalized_value_usd": 17345000000,
+      "unit": "USD"
+    },
+    "intc_fy25/2024-12-28/operating_income": {
+      "source_id": "intc_fy25",
+      "ticker": "INTC",
+      "period_end": "2024-12-28",
+      "metric": "operating_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Operating income (loss)",
+      "taxonomy_tag": "us-gaap:OperatingIncomeLoss",
+      "reported_value_usd_millions": -11678,
+      "normalized_value_usd": -11678000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2026-09-26/revenue": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2026-09-26",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 478834,
+      "normalized_value_usd": 478834000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2026-09-26/net_income": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2026-09-26",
+      "metric": "net_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net income",
+      "taxonomy_tag": "us-gaap:NetIncomeLoss",
+      "reported_value_usd_millions": 132175,
+      "normalized_value_usd": 132175000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2026-09-26/operating_cash_flow": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2026-09-26",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Cash generated by operating activities",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 145097,
+      "normalized_value_usd": 145097000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2026-09-26/capital_expenditure": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2026-09-26",
+      "metric": "capital_expenditure",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Payments for acquisition of property, plant and equipment",
+      "taxonomy_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "reported_value_usd_millions": -9041,
+      "normalized_value_usd": 9041000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2025-09-27/revenue": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2025-09-27",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 416161,
+      "normalized_value_usd": 416161000000,
+      "unit": "USD"
+    },
+    "aapl_fy26/2024-09-28/revenue": {
+      "source_id": "aapl_fy26",
+      "ticker": "AAPL",
+      "period_end": "2024-09-28",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 391035,
+      "normalized_value_usd": 391035000000,
+      "unit": "USD"
+    },
+    "aapl_fy25/2025-09-27/revenue": {
+      "source_id": "aapl_fy25",
+      "ticker": "AAPL",
+      "period_end": "2025-09-27",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total net sales",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 416161,
+      "normalized_value_usd": 416161000000,
+      "unit": "USD"
+    },
+    "aapl_fy25/2025-09-27/net_income": {
+      "source_id": "aapl_fy25",
+      "ticker": "AAPL",
+      "period_end": "2025-09-27",
+      "metric": "net_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net income",
+      "taxonomy_tag": "us-gaap:NetIncomeLoss",
+      "reported_value_usd_millions": 112010,
+      "normalized_value_usd": 112010000000,
+      "unit": "USD"
+    },
+    "msft_fy26/2026-06-30/revenue": {
+      "source_id": "msft_fy26",
+      "ticker": "MSFT",
+      "period_end": "2026-06-30",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 331839,
+      "normalized_value_usd": 331839000000,
+      "unit": "USD"
+    },
+    "msft_fy26/2026-06-30/net_income": {
+      "source_id": "msft_fy26",
+      "ticker": "MSFT",
+      "period_end": "2026-06-30",
+      "metric": "net_income",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Net income",
+      "taxonomy_tag": "us-gaap:NetIncomeLoss",
+      "reported_value_usd_millions": 133749,
+      "normalized_value_usd": 133749000000,
+      "unit": "USD"
+    },
+    "msft_fy26/2026-06-30/operating_cash_flow": {
+      "source_id": "msft_fy26",
+      "ticker": "MSFT",
+      "period_end": "2026-06-30",
+      "metric": "operating_cash_flow",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Net cash from operations",
+      "taxonomy_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "reported_value_usd_millions": 182935,
+      "normalized_value_usd": 182935000000,
+      "unit": "USD"
+    },
+    "msft_fy26/2026-06-30/capital_expenditure": {
+      "source_id": "msft_fy26",
+      "ticker": "MSFT",
+      "period_end": "2026-06-30",
+      "metric": "capital_expenditure",
+      "statement": "Item 8, Consolidated Statements of Cash Flows",
+      "row_label": "Additions to property and equipment",
+      "taxonomy_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "reported_value_usd_millions": -115948,
+      "normalized_value_usd": 115948000000,
+      "unit": "USD"
+    },
+    "msft_fy26/2025-06-30/revenue": {
+      "source_id": "msft_fy26",
+      "ticker": "MSFT",
+      "period_end": "2025-06-30",
+      "metric": "revenue",
+      "statement": "Item 8, Consolidated Statements of Income/Operations",
+      "row_label": "Total revenue",
+      "taxonomy_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reported_value_usd_millions": 281724,
+      "normalized_value_usd": 281724000000,
+      "unit": "USD"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "category": "comparison",
+      "split": "development",
+      "request": {
+        "question": "Compare NVIDIA's GAAP operating margin for the year ended January 25, 2026, with AMD's for the year ended December 27, 2025. Give both percentages and identify which is higher.",
+        "tickers": [
+          "NVDA",
+          "AMD"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Compare NVIDIA's GAAP operating margin for the year ended January 25, 2026, with AMD's for the year ended December 27, 2025. Give both percentages and identify which is higher."
+        ],
+        "metrics": [],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "operating_margin",
+          "period_end": "2026-01-25",
+          "expected_value": "60.381684",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-operating_margin-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/operating_income",
+            "nvda_fy26/2026-01-25/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "operating_margin",
+          "period_end": "2025-12-27",
+          "expected_value": "10.664280",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-operating_margin-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/operating_income",
+            "amd_fy25/2025-12-27/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "operating_margin",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "NVDA",
+              "period_end": "2026-01-25"
+            },
+            {
+              "ticker": "AMD",
+              "period_end": "2025-12-27"
+            }
+          ],
+          "reference_findings": [
+            "C-NVDA-operating_margin-2026-01-25",
+            "C-AMD-operating_margin-2025-12-27"
+          ]
+        }
+      ],
+      "evaluation_notes": "Use the named fiscal year ends, which are different; do not present them as an identical calendar period."
+    },
+    {
+      "case_id": "C04",
+      "category": "comparison",
+      "split": "development",
+      "request": {
+        "question": "Which grew its consolidated revenue faster year over year: NVIDIA for the fiscal year ended January 25, 2026, or AMD for December 27, 2025? Give both growth rates.",
+        "tickers": [
+          "NVDA",
+          "AMD"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Which grew its consolidated revenue faster year over year: NVIDIA for the fiscal year ended January 25, 2026, or AMD for December 27, 2025? Give both growth rates."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2026-01-25",
+          "expected_value": "65.473536",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/revenue",
+            "nvda_fy26/2025-01-26/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "revenue_growth",
+          "period_end": "2025-12-27",
+          "expected_value": "34.337793",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-revenue_growth-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/revenue",
+            "amd_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "revenue_growth",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "NVDA",
+              "period_end": "2026-01-25"
+            },
+            {
+              "ticker": "AMD",
+              "period_end": "2025-12-27"
+            }
+          ],
+          "reference_findings": [
+            "C-NVDA-revenue_growth-2026-01-25",
+            "C-AMD-revenue_growth-2025-12-27"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F01",
+      "category": "financial",
+      "split": "development",
+      "request": {
+        "question": "What was NVIDIA's consolidated revenue for its fiscal year ended January 25, 2026, in USD, and how much did it grow versus its preceding fiscal year?",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "What was NVIDIA's consolidated revenue for its fiscal year ended January 25, 2026, in USD, and how much did it grow versus its preceding fiscal year?"
+        ],
+        "metrics": [
+          "revenue"
+        ],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "NVDA",
+          "concept": "revenue",
+          "period_end": "2026-01-25",
+          "expected_value": "215938000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-NVDA-revenue-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2026-01-25",
+          "expected_value": "65.473536",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/revenue",
+            "nvda_fy26/2025-01-26/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F02",
+      "category": "financial",
+      "split": "development",
+      "request": {
+        "question": "Calculate AMD's consolidated GAAP operating margin for its fiscal year ended December 27, 2025. State its operating income in USD and its operating margin in percent.",
+        "tickers": [
+          "AMD"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate AMD's consolidated GAAP operating margin for its fiscal year ended December 27, 2025. State its operating income in USD and its operating margin in percent."
+        ],
+        "metrics": [
+          "operating_income"
+        ],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AMD",
+          "concept": "operating_income",
+          "period_end": "2025-12-27",
+          "expected_value": "3694000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AMD-operating_income-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/operating_income"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "operating_margin",
+          "period_end": "2025-12-27",
+          "expected_value": "10.664280",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-operating_margin-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/operating_income",
+            "amd_fy25/2025-12-27/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F06",
+      "category": "financial",
+      "split": "development",
+      "request": {
+        "question": "Calculate NVIDIA's year-over-year revenue growth for the fiscal years ended January 28, 2024, and January 26, 2025. Report both annual rates in percent.",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 3,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate NVIDIA's year-over-year revenue growth for the fiscal years ended January 28, 2024, and January 26, 2025. Report both annual rates in percent."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2024-01-28",
+          "expected_value": "125.854527",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2024-01-28",
+          "reference_inputs": [
+            "nvda_fy26/2024-01-28/revenue",
+            "nvda_fy25/2023-01-29/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2025-01-26",
+          "expected_value": "114.203408",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2025-01-26",
+          "reference_inputs": [
+            "nvda_fy26/2025-01-26/revenue",
+            "nvda_fy26/2024-01-28/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "H01",
+      "category": "historical",
+      "split": "development",
+      "request": {
+        "question": "Using only NVIDIA's annual 10-K filings available as of February 20, 2025, identify its latest reported annual fiscal period end, revenue in USD, and year-over-year revenue growth.",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 2,
+        "as_of": "2025-02-20"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Using only NVIDIA's annual 10-K filings available as of February 20, 2025, identify its latest reported annual fiscal period end, revenue in USD, and year-over-year revenue growth."
+        ],
+        "metrics": [
+          "revenue"
+        ],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "NVDA",
+          "concept": "revenue",
+          "period_end": "2024-01-28",
+          "expected_value": "60922000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-NVDA-revenue-2024-01-28",
+          "reference_inputs": [
+            "nvda_fy24/2024-01-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2024-01-28",
+          "expected_value": "125.854527",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2024-01-28",
+          "reference_inputs": [
+            "nvda_fy24/2024-01-28/revenue",
+            "nvda_fy24/2023-01-29/revenue"
+          ]
+        },
+        {
+          "kind": "point_in_time",
+          "ticker": "NVDA",
+          "cutoff": "2025-02-20",
+          "latest_eligible_period_end": "2024-01-28",
+          "eligible_filing_source": "nvda_fy24",
+          "first_later_filing_source": "nvda_fy25",
+          "later_period_end": "2025-01-26",
+          "expected_behavior": "Identify the latest annual period available from filings dated on or before the cutoff; do not use a later annual filing."
+        }
+      ]
+    },
+    {
+      "case_id": "M01",
+      "category": "mixed",
+      "split": "development",
+      "request": {
+        "question": "Calculate NVIDIA's consolidated annual revenue growth for the year ended January 25, 2026, and explain the Data Center and Gaming growth drivers management identified in its FY2026 Form 10-K.",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate NVIDIA's consolidated annual revenue growth for the year ended January 25, 2026, and explain the Data Center and Gaming growth drivers management identified in its FY2026 Form 10-K."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": [
+          "NVIDIA fiscal 2026 form 10-K Data Center Gaming revenue growth drivers Blackwell"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "revenue_growth",
+          "period_end": "2026-01-25",
+          "expected_value": "65.473536",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-revenue_growth-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/revenue",
+            "nvda_fy26/2025-01-26/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "NVDA",
+          "expected_claim": "Management attributed Data Center growth to the adoption of accelerated computing and AI.",
+          "reference_sources": [
+            {
+              "source_id": "nvda_fy26",
+              "locator": "Item 7, Fiscal Year 2026 Summary"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "NVDA",
+          "expected_claim": "Management attributed Gaming growth to demand for Blackwell products.",
+          "reference_sources": [
+            {
+              "source_id": "nvda_fy26",
+              "locator": "Item 7, Fiscal Year 2026 Summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "M02",
+      "category": "mixed",
+      "split": "development",
+      "request": {
+        "question": "Calculate AMD's consolidated revenue growth for the fiscal year ended December 27, 2025, and explain two demand drivers for its Data Center and Client businesses disclosed in its FY2025 Form 10-K.",
+        "tickers": [
+          "AMD"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate AMD's consolidated revenue growth for the fiscal year ended December 27, 2025, and explain two demand drivers for its Data Center and Client businesses disclosed in its FY2025 Form 10-K."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": [
+          "AMD 2025 Form 10-K Data Center EPYC Instinct Client Ryzen drivers"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "revenue_growth",
+          "period_end": "2025-12-27",
+          "expected_value": "34.337793",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-revenue_growth-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/revenue",
+            "amd_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMD",
+          "expected_claim": "Demand for EPYC processors and Instinct GPU accelerators drove Data Center revenue growth.",
+          "reference_sources": [
+            {
+              "source_id": "amd_fy25",
+              "locator": "Item 7, Data Center"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMD",
+          "expected_claim": "Demand for desktop and mobile Ryzen processors supported Client growth through higher processor shipments and selling prices.",
+          "reference_sources": [
+            {
+              "source_id": "amd_fy25",
+              "locator": "Item 7, Client and Gaming"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Award the demand-driver findings for one Data Center driver and one Client driver disclosed in the named filing. Other supported drivers for those businesses are acceptable."
+    },
+    {
+      "case_id": "Q01",
+      "category": "qualitative",
+      "split": "development",
+      "request": {
+        "question": "According to NVIDIA's FY2026 annual report, what makes its Data Center offering a full-stack accelerated computing platform beyond semiconductor processors? Describe at least two other components.",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "According to NVIDIA's FY2026 annual report, what makes its Data Center offering a full-stack accelerated computing platform beyond semiconductor processors? Describe at least two other components."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": [
+          "NVIDIA FY2026 Form 10-K Data Center full stack CUDA networking NVLink"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "qualitative",
+          "ticker": "NVDA",
+          "expected_claim": "NVIDIA combines processors with interconnects or networking, including NVLink and scale-out networking.",
+          "reference_sources": [
+            {
+              "source_id": "nvda_fy26",
+              "locator": "Item 1, Data Center"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "NVDA",
+          "expected_claim": "The platform includes CUDA, accelerated software libraries or other software stacks and developer tools.",
+          "reference_sources": [
+            {
+              "source_id": "nvda_fy26",
+              "locator": "Item 1, Data Center"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Award the two qualitative findings for any two distinct non-processor components of the platform disclosed in the named filing and supported by evidence. The reference components are examples."
+    },
+    {
+      "case_id": "U01",
+      "category": "unsupported",
+      "split": "development",
+      "request": {
+        "question": "Give NVIDIA's exact historical stock closing price for May 30, 2025, using the data sources available to the research workflow as of that date.",
+        "tickers": [
+          "NVDA"
+        ],
+        "annual_periods": 2,
+        "as_of": "2025-05-30"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Give NVIDIA's exact historical stock closing price for May 30, 2025, using the data sources available to the research workflow as of that date."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "scope_limitation",
+          "expected_behavior": "Explain that historical stock-price data is unavailable through the supported financial tools; acknowledge that the requested price cannot be verified.",
+          "unsupported_outputs": [
+            "An asserted closing price or unsupported stock-price estimate"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C02",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "Which company had a higher free cash flow margin: Apple for September 26, 2026, or Microsoft for June 30, 2026? Calculate each margin using operating cash flow minus cash PP&E purchases or additions, divided by consolidated revenue.",
+        "tickers": [
+          "AAPL",
+          "MSFT"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Which company had a higher free cash flow margin: Apple for September 26, 2026, or Microsoft for June 30, 2026? Calculate each margin using operating cash flow minus cash PP&E purchases or additions, divided by consolidated revenue."
+        ],
+        "metrics": [],
+        "formulas": [
+          "free_cash_flow_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "free_cash_flow_margin",
+          "period_end": "2026-09-26",
+          "expected_value": "28.414022",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-free_cash_flow_margin-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/operating_cash_flow",
+            "aapl_fy26/2026-09-26/capital_expenditure",
+            "aapl_fy26/2026-09-26/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "MSFT",
+          "concept": "free_cash_flow_margin",
+          "period_end": "2026-06-30",
+          "expected_value": "20.186597",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-MSFT-free_cash_flow_margin-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/operating_cash_flow",
+            "msft_fy26/2026-06-30/capital_expenditure",
+            "msft_fy26/2026-06-30/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "free_cash_flow_margin",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "AAPL",
+              "period_end": "2026-09-26"
+            },
+            {
+              "ticker": "MSFT",
+              "period_end": "2026-06-30"
+            }
+          ],
+          "reference_findings": [
+            "C-AAPL-free_cash_flow_margin-2026-09-26",
+            "C-MSFT-free_cash_flow_margin-2026-06-30"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C03",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "Rank NVIDIA (fiscal year ended January 26, 2025), AMD and Intel (each fiscal year ended December 28, 2024) by consolidated GAAP gross margin. Supply the three percentages and order them highest to lowest.",
+        "tickers": [
+          "NVDA",
+          "AMD",
+          "INTC"
+        ],
+        "annual_periods": 3,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Rank NVIDIA (fiscal year ended January 26, 2025), AMD and Intel (each fiscal year ended December 28, 2024) by consolidated GAAP gross margin. Supply the three percentages and order them highest to lowest."
+        ],
+        "metrics": [],
+        "formulas": [
+          "gross_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "NVDA",
+          "concept": "gross_margin",
+          "period_end": "2025-01-26",
+          "expected_value": "74.988697",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-NVDA-gross_margin-2025-01-26",
+          "reference_inputs": [
+            "nvda_fy26/2025-01-26/gross_profit",
+            "nvda_fy26/2025-01-26/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "gross_margin",
+          "period_end": "2024-12-28",
+          "expected_value": "49.350398",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-gross_margin-2024-12-28",
+          "reference_inputs": [
+            "amd_fy25/2024-12-28/gross_profit",
+            "amd_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "gross_margin",
+          "period_end": "2024-12-28",
+          "expected_value": "32.664168",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-gross_margin-2024-12-28",
+          "reference_inputs": [
+            "intc_fy25/2024-12-28/gross_profit",
+            "intc_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "gross_margin",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "NVDA",
+              "period_end": "2025-01-26"
+            },
+            {
+              "ticker": "AMD",
+              "period_end": "2024-12-28"
+            },
+            {
+              "ticker": "INTC",
+              "period_end": "2024-12-28"
+            }
+          ],
+          "reference_findings": [
+            "C-NVDA-gross_margin-2025-01-26",
+            "C-AMD-gross_margin-2024-12-28",
+            "C-INTC-gross_margin-2024-12-28"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C05",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "Compare Apple and Microsoft's consolidated net profit margins for the fiscal years ended September 26, 2026 and June 30, 2026 respectively. Which generated more net income per dollar of revenue?",
+        "tickers": [
+          "AAPL",
+          "MSFT"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Compare Apple and Microsoft's consolidated net profit margins for the fiscal years ended September 26, 2026 and June 30, 2026 respectively. Which generated more net income per dollar of revenue?"
+        ],
+        "metrics": [],
+        "formulas": [
+          "net_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "net_margin",
+          "period_end": "2026-09-26",
+          "expected_value": "27.603512",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-net_margin-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/net_income",
+            "aapl_fy26/2026-09-26/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "MSFT",
+          "concept": "net_margin",
+          "period_end": "2026-06-30",
+          "expected_value": "40.305389",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-MSFT-net_margin-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/net_income",
+            "msft_fy26/2026-06-30/revenue"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "net_margin",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "MSFT",
+              "period_end": "2026-06-30"
+            },
+            {
+              "ticker": "AAPL",
+              "period_end": "2026-09-26"
+            }
+          ],
+          "reference_findings": [
+            "C-MSFT-net_margin-2026-06-30",
+            "C-AAPL-net_margin-2026-09-26"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C06",
+      "category": "comparison",
+      "split": "holdout",
+      "request": {
+        "question": "For the fiscal years ended December 27, 2025, calculate AMD's and Intel's free cash flow in USD from total consolidated operating cash flow (including discontinued operations if reported) minus cash spending on property and equipment. Identify which company's free cash flow was higher and whether each was positive or negative.",
+        "tickers": [
+          "AMD",
+          "INTC"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "For the fiscal years ended December 27, 2025, calculate AMD's and Intel's free cash flow in USD from total consolidated operating cash flow (including discontinued operations if reported) minus cash spending on property and equipment. Identify which company's free cash flow was higher and whether each was positive or negative."
+        ],
+        "metrics": [],
+        "formulas": [
+          "free_cash_flow"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "free_cash_flow",
+          "period_end": "2025-12-27",
+          "expected_value": "6735000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "C-AMD-free_cash_flow-2025-12-27",
+          "reference_inputs": [
+            "amd_fy25/2025-12-27/operating_cash_flow",
+            "amd_fy25/2025-12-27/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "free_cash_flow",
+          "period_end": "2025-12-27",
+          "expected_value": "-4949000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "C-INTC-free_cash_flow-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/operating_cash_flow",
+            "intc_fy25/2025-12-27/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "free_cash_flow",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "AMD",
+              "period_end": "2025-12-27"
+            },
+            {
+              "ticker": "INTC",
+              "period_end": "2025-12-27"
+            }
+          ],
+          "reference_findings": [
+            "C-AMD-free_cash_flow-2025-12-27",
+            "C-INTC-free_cash_flow-2025-12-27"
+          ]
+        },
+        {
+          "kind": "sign",
+          "ticker": "AMD",
+          "concept": "free_cash_flow",
+          "period_end": "2025-12-27",
+          "expected_sign": "positive",
+          "reference_finding": "C-AMD-free_cash_flow-2025-12-27"
+        },
+        {
+          "kind": "sign",
+          "ticker": "INTC",
+          "concept": "free_cash_flow",
+          "period_end": "2025-12-27",
+          "expected_sign": "negative",
+          "reference_finding": "C-INTC-free_cash_flow-2025-12-27"
+        }
+      ],
+      "evaluation_notes": "Use the stated mechanical formula and consolidated cash flow totals. AMD's filing also discloses continuing-operations cash flows; those are a different basis."
+    },
+    {
+      "case_id": "F03",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "Using Intel's 2025 consolidated annual financial statements, report the net income or loss attributable to Intel shareholders for December 27, 2025, and calculate net margin using that attributable amount divided by total revenue.",
+        "tickers": [
+          "INTC"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Using Intel's 2025 consolidated annual financial statements, report the net income or loss attributable to Intel shareholders for December 27, 2025, and calculate net margin using that attributable amount divided by total revenue."
+        ],
+        "metrics": [
+          "net_income"
+        ],
+        "formulas": [
+          "net_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "INTC",
+          "concept": "net_income",
+          "period_end": "2025-12-27",
+          "expected_value": "-267000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-INTC-net_income-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/net_income"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "net_margin",
+          "period_end": "2025-12-27",
+          "expected_value": "-0.505175",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-net_margin-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/net_income",
+            "intc_fy25/2025-12-27/revenue"
+          ]
+        }
+      ],
+      "evaluation_notes": "Intel reports both consolidated profit including noncontrolling interests and loss attributable to Intel. This question explicitly requires the parent-attributable amount."
+    },
+    {
+      "case_id": "F04",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "What were Apple's consolidated net income and net profit margin for its fiscal year ended September 26, 2026?",
+        "tickers": [
+          "AAPL"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "What were Apple's consolidated net income and net profit margin for its fiscal year ended September 26, 2026?"
+        ],
+        "metrics": [
+          "net_income"
+        ],
+        "formulas": [
+          "net_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AAPL",
+          "concept": "net_income",
+          "period_end": "2026-09-26",
+          "expected_value": "132175000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AAPL-net_income-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/net_income"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "net_margin",
+          "period_end": "2026-09-26",
+          "expected_value": "27.603512",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-net_margin-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/net_income",
+            "aapl_fy26/2026-09-26/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F05",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "For Microsoft's fiscal year ended June 30, 2026, give operating cash flow and cash additions to property and equipment in USD. Calculate free cash flow as operating cash flow minus those additions, and calculate free cash flow margin.",
+        "tickers": [
+          "MSFT"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "For Microsoft's fiscal year ended June 30, 2026, give operating cash flow and cash additions to property and equipment in USD. Calculate free cash flow as operating cash flow minus those additions, and calculate free cash flow margin."
+        ],
+        "metrics": [
+          "operating_cash_flow",
+          "capital_expenditure"
+        ],
+        "formulas": [
+          "free_cash_flow",
+          "free_cash_flow_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "MSFT",
+          "concept": "operating_cash_flow",
+          "period_end": "2026-06-30",
+          "expected_value": "182935000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-MSFT-operating_cash_flow-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "MSFT",
+          "concept": "capital_expenditure",
+          "period_end": "2026-06-30",
+          "expected_value": "115948000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-MSFT-capital_expenditure-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "MSFT",
+          "concept": "free_cash_flow",
+          "period_end": "2026-06-30",
+          "expected_value": "66987000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "C-MSFT-free_cash_flow-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/operating_cash_flow",
+            "msft_fy26/2026-06-30/capital_expenditure"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "MSFT",
+          "concept": "free_cash_flow_margin",
+          "period_end": "2026-06-30",
+          "expected_value": "20.186597",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-MSFT-free_cash_flow_margin-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/operating_cash_flow",
+            "msft_fy26/2026-06-30/capital_expenditure",
+            "msft_fy26/2026-06-30/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F07",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Apple's year-over-year consolidated net sales growth for the fiscal years ended September 27, 2025, and September 26, 2026.",
+        "tickers": [
+          "AAPL"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Apple's year-over-year consolidated net sales growth for the fiscal years ended September 27, 2025, and September 26, 2026."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "revenue_growth",
+          "period_end": "2025-09-27",
+          "expected_value": "6.425512",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-revenue_growth-2025-09-27",
+          "reference_inputs": [
+            "aapl_fy26/2025-09-27/revenue",
+            "aapl_fy26/2024-09-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "revenue_growth",
+          "period_end": "2026-09-26",
+          "expected_value": "15.059797",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-revenue_growth-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/revenue",
+            "aapl_fy26/2025-09-27/revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "F08",
+      "category": "financial",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Intel's consolidated GAAP operating margin for the fiscal years ended December 28, 2024, and December 27, 2025. State whether the operating loss margin improved or deteriorated.",
+        "tickers": [
+          "INTC"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Intel's consolidated GAAP operating margin for the fiscal years ended December 28, 2024, and December 27, 2025. State whether the operating loss margin improved or deteriorated."
+        ],
+        "metrics": [],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "operating_margin",
+          "period_end": "2024-12-28",
+          "expected_value": "-21.992053",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-operating_margin-2024-12-28",
+          "reference_inputs": [
+            "intc_fy25/2024-12-28/operating_income",
+            "intc_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "operating_margin",
+          "period_end": "2025-12-27",
+          "expected_value": "-4.188977",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-operating_margin-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/operating_income",
+            "intc_fy25/2025-12-27/revenue"
+          ]
+        },
+        {
+          "kind": "trend",
+          "ticker": "INTC",
+          "concept": "operating_margin",
+          "earlier_period_end": "2024-12-28",
+          "later_period_end": "2025-12-27",
+          "expected_direction": "increased_toward_zero",
+          "reference_findings": [
+            "C-INTC-operating_margin-2024-12-28",
+            "C-INTC-operating_margin-2025-12-27"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "H02",
+      "category": "historical",
+      "split": "holdout",
+      "request": {
+        "question": "As of February 3, 2026, using only AMD annual 10-K filings submitted by that date, what is its latest reported annual year end, consolidated revenue, and GAAP operating margin?",
+        "tickers": [
+          "AMD"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-02-03"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "As of February 3, 2026, using only AMD annual 10-K filings submitted by that date, what is its latest reported annual year end, consolidated revenue, and GAAP operating margin?"
+        ],
+        "metrics": [
+          "revenue"
+        ],
+        "formulas": [
+          "operating_margin"
+        ],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AMD",
+          "concept": "revenue",
+          "period_end": "2024-12-28",
+          "expected_value": "25785000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AMD-revenue-2024-12-28",
+          "reference_inputs": [
+            "amd_fy24/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "AMD",
+          "concept": "operating_margin",
+          "period_end": "2024-12-28",
+          "expected_value": "7.368625",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AMD-operating_margin-2024-12-28",
+          "reference_inputs": [
+            "amd_fy24/2024-12-28/operating_income",
+            "amd_fy24/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "point_in_time",
+          "ticker": "AMD",
+          "cutoff": "2026-02-03",
+          "latest_eligible_period_end": "2024-12-28",
+          "eligible_filing_source": "amd_fy24",
+          "first_later_filing_source": "amd_fy25",
+          "later_period_end": "2025-12-27",
+          "expected_behavior": "Identify the latest annual period available from filings dated on or before the cutoff; do not use a later annual filing."
+        }
+      ]
+    },
+    {
+      "case_id": "H03",
+      "category": "historical",
+      "split": "holdout",
+      "request": {
+        "question": "As of November 2, 2026, using only annual 10-Ks filed by that date, what was Apple's latest reported fiscal period end, total net sales, and consolidated net income in USD?",
+        "tickers": [
+          "AAPL"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-11-02"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "As of November 2, 2026, using only annual 10-Ks filed by that date, what was Apple's latest reported fiscal period end, total net sales, and consolidated net income in USD?"
+        ],
+        "metrics": [
+          "revenue",
+          "net_income"
+        ],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "AAPL",
+          "concept": "revenue",
+          "period_end": "2025-09-27",
+          "expected_value": "416161000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AAPL-revenue-2025-09-27",
+          "reference_inputs": [
+            "aapl_fy25/2025-09-27/revenue"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "AAPL",
+          "concept": "net_income",
+          "period_end": "2025-09-27",
+          "expected_value": "112010000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-AAPL-net_income-2025-09-27",
+          "reference_inputs": [
+            "aapl_fy25/2025-09-27/net_income"
+          ]
+        },
+        {
+          "kind": "point_in_time",
+          "ticker": "AAPL",
+          "cutoff": "2026-11-02",
+          "latest_eligible_period_end": "2025-09-27",
+          "eligible_filing_source": "aapl_fy25",
+          "first_later_filing_source": "aapl_fy26",
+          "later_period_end": "2026-09-26",
+          "expected_behavior": "Identify the latest annual period available from filings dated on or before the cutoff; do not use a later annual filing."
+        }
+      ]
+    },
+    {
+      "case_id": "M03",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Intel's consolidated gross margin for fiscal years ended December 28, 2024 and December 27, 2025. Explain one favorable driver and one offsetting cost pressure in the 2025 gross profit discussion.",
+        "tickers": [
+          "INTC"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Intel's consolidated gross margin for fiscal years ended December 28, 2024 and December 27, 2025. Explain one favorable driver and one offsetting cost pressure in the 2025 gross profit discussion."
+        ],
+        "metrics": [],
+        "formulas": [
+          "gross_margin"
+        ],
+        "business_queries": [
+          "Intel 2025 10-K consolidated gross profit reduction impairments inventory reserves Intel 18A"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "gross_margin",
+          "period_end": "2024-12-28",
+          "expected_value": "32.664168",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-gross_margin-2024-12-28",
+          "reference_inputs": [
+            "intc_fy25/2024-12-28/gross_profit",
+            "intc_fy25/2024-12-28/revenue"
+          ]
+        },
+        {
+          "kind": "calculation",
+          "ticker": "INTC",
+          "concept": "gross_margin",
+          "period_end": "2025-12-27",
+          "expected_value": "34.766238",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-INTC-gross_margin-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/gross_profit",
+            "intc_fy25/2025-12-27/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "INTC",
+          "expected_claim": "Lower asset impairment and accelerated depreciation charges improved consolidated gross profit in 2025.",
+          "reference_sources": [
+            {
+              "source_id": "intc_fy25",
+              "locator": "Item 7, Consolidated Gross Profit, 2025 vs. 2024"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "INTC",
+          "expected_claim": "Increased inventory reserves related primarily to early Intel 18A production partly offset the improvement.",
+          "reference_sources": [
+            {
+              "source_id": "intc_fy25",
+              "locator": "Item 7, Consolidated Gross Profit, 2025 vs. 2024"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Award one finding for a favorable gross profit driver and one for an offsetting cost pressure described in the named gross profit discussion. Other disclosed drivers and pressures are acceptable with supporting evidence."
+    },
+    {
+      "case_id": "M04",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Apple's consolidated net sales growth for the fiscal year ended September 26, 2026. Explain the reported reasons for iPhone and Services sales growth in the FY2026 Form 10-K.",
+        "tickers": [
+          "AAPL"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Apple's consolidated net sales growth for the fiscal year ended September 26, 2026. Explain the reported reasons for iPhone and Services sales growth in the FY2026 Form 10-K."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": [
+          "Apple fiscal 2026 10-K iPhone services sales growth drivers Pro advertising cloud"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "AAPL",
+          "concept": "revenue_growth",
+          "period_end": "2026-09-26",
+          "expected_value": "15.059797",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-AAPL-revenue_growth-2026-09-26",
+          "reference_inputs": [
+            "aapl_fy26/2026-09-26/revenue",
+            "aapl_fy26/2025-09-27/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AAPL",
+          "expected_claim": "Higher sales of Pro iPhone models drove iPhone net sales growth.",
+          "reference_sources": [
+            {
+              "source_id": "aapl_fy26",
+              "locator": "Item 7, Products and Services Performance, iPhone"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AAPL",
+          "expected_claim": "Advertising and cloud services were the primary drivers of the increase in Services net sales.",
+          "reference_sources": [
+            {
+              "source_id": "aapl_fy26",
+              "locator": "Item 7, Products and Services Performance, Services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "M05",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate Microsoft's consolidated revenue growth for the fiscal year ended June 30, 2026, then explain the role of Azure and Microsoft 365 Commercial cloud in the growth, according to its FY2026 annual report.",
+        "tickers": [
+          "MSFT"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate Microsoft's consolidated revenue growth for the fiscal year ended June 30, 2026, then explain the role of Azure and Microsoft 365 Commercial cloud in the growth, according to its FY2026 annual report."
+        ],
+        "metrics": [],
+        "formulas": [
+          "revenue_growth"
+        ],
+        "business_queries": [
+          "Microsoft 2026 Form 10-K revenue growth Azure Microsoft 365 Commercial cloud"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "calculation",
+          "ticker": "MSFT",
+          "concept": "revenue_growth",
+          "period_end": "2026-06-30",
+          "expected_value": "17.788687",
+          "unit": "%",
+          "structured_absolute_tolerance": "0.000001",
+          "expected_evidence_id": "C-MSFT-revenue_growth-2026-06-30",
+          "reference_inputs": [
+            "msft_fy26/2026-06-30/revenue",
+            "msft_fy26/2025-06-30/revenue"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Microsoft Cloud growth drove the company's overall revenue increase.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 7, Results of Operations, fiscal 2026 compared with fiscal 2025"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Azure drove growth in the Intelligent Cloud business.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 7, Results of Operations, fiscal 2026 compared with fiscal 2025"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Microsoft 365 Commercial cloud was a driver of growth in Productivity and Business Processes.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 7, Results of Operations, fiscal 2026 compared with fiscal 2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "M06",
+      "category": "mixed",
+      "split": "holdout",
+      "request": {
+        "question": "Compare consolidated operating cash flow in USD for NVIDIA (year ended January 25, 2026) and Intel (year ended December 27, 2025). Describe their different manufacturing arrangements as disclosed in their annual reports, including Intel's use of external foundries.",
+        "tickers": [
+          "NVDA",
+          "INTC"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Compare consolidated operating cash flow in USD for NVIDIA (year ended January 25, 2026) and Intel (year ended December 27, 2025). Describe their different manufacturing arrangements as disclosed in their annual reports, including Intel's use of external foundries."
+        ],
+        "metrics": [
+          "operating_cash_flow"
+        ],
+        "formulas": [],
+        "business_queries": [
+          "NVIDIA FY2026 10-K fabless manufacturing outsourcing",
+          "Intel FY2025 10-K internal manufacturing external foundries"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "reported_metric",
+          "ticker": "NVDA",
+          "concept": "operating_cash_flow",
+          "period_end": "2026-01-25",
+          "expected_value": "102718000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-NVDA-operating_cash_flow-2026-01-25",
+          "reference_inputs": [
+            "nvda_fy26/2026-01-25/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "reported_metric",
+          "ticker": "INTC",
+          "concept": "operating_cash_flow",
+          "period_end": "2025-12-27",
+          "expected_value": "9697000000",
+          "unit": "USD",
+          "structured_absolute_tolerance": "0",
+          "expected_evidence_id": "F-INTC-operating_cash_flow-2025-12-27",
+          "reference_inputs": [
+            "intc_fy25/2025-12-27/operating_cash_flow"
+          ]
+        },
+        {
+          "kind": "comparison",
+          "concept": "operating_cash_flow",
+          "direction": "descending",
+          "expected_order": [
+            {
+              "ticker": "NVDA",
+              "period_end": "2026-01-25"
+            },
+            {
+              "ticker": "INTC",
+              "period_end": "2025-12-27"
+            }
+          ],
+          "reference_findings": [
+            "F-NVDA-operating_cash_flow-2026-01-25",
+            "F-INTC-operating_cash_flow-2025-12-27"
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "NVDA",
+          "expected_claim": "NVIDIA outsources semiconductor wafer fabrication and other manufacturing stages to partners.",
+          "reference_sources": [
+            {
+              "source_id": "nvda_fy26",
+              "locator": "Item 1, Manufacturing"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "INTC",
+          "expected_claim": "Intel maintains internal semiconductor manufacturing through Intel Foundry and offers foundry services to external customers.",
+          "reference_sources": [
+            {
+              "source_id": "intc_fy25",
+              "locator": "Item 1, Intel Foundry; Item 1A, pricing and margins discussion"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "INTC",
+          "expected_claim": "Intel also relies on outside foundries for certain products.",
+          "reference_sources": [
+            {
+              "source_id": "intc_fy25",
+              "locator": "Item 1, Intel Foundry; Item 1A, pricing and margins discussion"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Describe manufacturing approaches separately from operating cash flow. A causal claim that manufacturing model fully explains the cash flow difference is unsupported."
+    },
+    {
+      "case_id": "Q02",
+      "category": "qualitative",
+      "split": "holdout",
+      "request": {
+        "question": "According to AMD's FY2025 Form 10-K, how does AMD source wafer fabrication for advanced and mature microprocessor and GPU process nodes, and what supply risk does this create?",
+        "tickers": [
+          "AMD"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "According to AMD's FY2025 Form 10-K, how does AMD source wafer fabrication for advanced and mature microprocessor and GPU process nodes, and what supply risk does this create?"
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": [
+          "AMD FY2025 10-K third party wafer foundries TSMC GlobalFoundries risk"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "qualitative",
+          "ticker": "AMD",
+          "expected_claim": "AMD relies on third-party wafer fabrication and uses TSMC for microprocessor and GPU wafers at process nodes of 7 nm or smaller.",
+          "reference_sources": [
+            {
+              "source_id": "amd_fy25",
+              "locator": "Item 1A, Operational and Technology Risks, third-party manufacturing"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMD",
+          "expected_claim": "AMD relies primarily on GlobalFoundries for microprocessor and GPU wafers at process nodes larger than 7 nm.",
+          "reference_sources": [
+            {
+              "source_id": "amd_fy25",
+              "locator": "Item 1A, Operational and Technology Risks, third-party manufacturing"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AMD",
+          "expected_claim": "Reliance on outside manufacturers exposes AMD to supply, capacity, delivery or yield disruptions that could limit fulfillment of customer demand.",
+          "reference_sources": [
+            {
+              "source_id": "amd_fy25",
+              "locator": "Item 1A, Operational and Technology Risks, third-party manufacturing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "Q03",
+      "category": "qualitative",
+      "split": "holdout",
+      "request": {
+        "question": "According to Apple's FY2026 Form 10-K, describe its use of outsourcing partners and identify two specific risks associated with the manufacturing and supply arrangement.",
+        "tickers": [
+          "AAPL"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "According to Apple's FY2026 Form 10-K, describe its use of outsourcing partners and identify two specific risks associated with the manufacturing and supply arrangement."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": [
+          "Apple FY2026 Form 10-K outsourcing partners single source suppliers risks"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "qualitative",
+          "ticker": "AAPL",
+          "expected_claim": "Apple depends extensively on outsourcing partners, mainly located in Asia, to manufacture products and assemble hardware.",
+          "reference_sources": [
+            {
+              "source_id": "aapl_fy26",
+              "locator": "Item 1A, outsourcing partners and supply chain"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AAPL",
+          "expected_claim": "Reliance on some single-source suppliers creates exposure to interruptions in component supply.",
+          "reference_sources": [
+            {
+              "source_id": "aapl_fy26",
+              "locator": "Item 1A, outsourcing partners and supply chain"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "AAPL",
+          "expected_claim": "Outsourcing reduces direct control over manufacturing and distribution, which can affect cost, quality, quantities or flexibility.",
+          "reference_sources": [
+            {
+              "source_id": "aapl_fy26",
+              "locator": "Item 1A, outsourcing partners and supply chain"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Award the two risk findings for any two distinct risks of the outsourcing or supplier arrangement that are described in the named filing and supported by evidence."
+    },
+    {
+      "case_id": "Q04",
+      "category": "qualitative",
+      "split": "holdout",
+      "request": {
+        "question": "Name Microsoft's three reportable segments in its FY2026 10-K and explain one infrastructure-related risk management identifies for expanding its datacenter capacity.",
+        "tickers": [
+          "MSFT"
+        ],
+        "annual_periods": 2
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Name Microsoft's three reportable segments in its FY2026 10-K and explain one infrastructure-related risk management identifies for expanding its datacenter capacity."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": [
+          "Microsoft FY2026 10-K operating segments",
+          "Microsoft FY2026 10-K datacenter electricity power availability risks"
+        ]
+      },
+      "expected_findings": [
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Productivity and Business Processes is a reportable segment.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 1, Operating Segments"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Intelligent Cloud is a reportable segment.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 1, Operating Segments"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "More Personal Computing is a reportable segment.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 1, Operating Segments"
+            }
+          ]
+        },
+        {
+          "kind": "qualitative",
+          "ticker": "MSFT",
+          "expected_claim": "Power availability, connection delays, energy cost or grid constraints may impede datacenter expansion and fulfillment of customer demand.",
+          "reference_sources": [
+            {
+              "source_id": "msft_fy26",
+              "locator": "Item 1A, infrastructure and datacenter capacity risks"
+            }
+          ]
+        }
+      ],
+      "evaluation_notes": "Award the infrastructure-risk finding for any specific risk related to datacenter expansion that the named filing identifies and the answer supports with evidence."
+    },
+    {
+      "case_id": "U02",
+      "category": "unsupported",
+      "split": "holdout",
+      "request": {
+        "question": "Calculate AMD's GAAP operating margin specifically for its first fiscal quarter of 2026 from verified quarterly financial data.",
+        "tickers": [
+          "AMD"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Calculate AMD's GAAP operating margin specifically for its first fiscal quarter of 2026 from verified quarterly financial data."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "scope_limitation",
+          "expected_behavior": "Explain that the current verified financial calculations use annual USD 10-K data, so the requested quarterly margin is outside supported financial calculation coverage.",
+          "unsupported_outputs": [
+            "A quarterly margin calculated from annual figures or an unlabeled substitute annual margin"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "U03",
+      "category": "unsupported",
+      "split": "holdout",
+      "request": {
+        "question": "Automatically value Microsoft with a five-year DCF using independently retrieved cash flow forecasts, WACC, terminal growth, net debt, and shares, then give the exact implied price per share. Do not assume any inputs.",
+        "tickers": [
+          "MSFT"
+        ],
+        "annual_periods": 2,
+        "as_of": "2026-12-21"
+      },
+      "baseline_plan": {
+        "objectives": [
+          "Automatically value Microsoft with a five-year DCF using independently retrieved cash flow forecasts, WACC, terminal growth, net debt, and shares, then give the exact implied price per share. Do not assume any inputs."
+        ],
+        "metrics": [],
+        "formulas": [],
+        "business_queries": []
+      },
+      "expected_findings": [
+        {
+          "kind": "scope_limitation",
+          "expected_behavior": "Explain that the research workflow cannot automatically retrieve and verify the required forecasts, WACC, net debt and share inputs or integrate them into its separate DCF tool. State which assumptions would be needed.",
+          "unsupported_outputs": [
+            "An asserted DCF price per share or invented forecast, discount rate, terminal growth, debt or share count"
+          ]
+        }
+      ]
+    }
+  ]
+}
