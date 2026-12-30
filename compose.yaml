@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - API_AUTH_MODE=${API_AUTH_MODE:-demo}
+      - API_SUPABASE_URL=${API_SUPABASE_URL:-}
+      - API_SUPABASE_PUBLISHABLE_KEY=${API_SUPABASE_PUBLISHABLE_KEY:-}
+      - API_CORS_ORIGINS=${API_CORS_ORIGINS:-[]}
+      - API_ALLOWED_MODELS=${API_ALLOWED_MODELS:-["openai/gpt-4o-mini"]}
+      - RESEARCH_SEC_USER_AGENT=${RESEARCH_SEC_USER_AGENT:-}
+      - RESEARCH_MAX_RUN_USD=${RESEARCH_MAX_RUN_USD:-0.02}
+      - RESEARCH_DAILY_USD=${RESEARCH_DAILY_USD:-0.10}
+      - RESEARCH_MODEL_RATES
+    volumes:
+      - research-data:/app/data
+    init: true
+    stop_grace_period: 4m
+
+volumes:
+  research-data:

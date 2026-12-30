@@ -4,6 +4,10 @@ A Streamlit and LangGraph application for researching US public companies. It re
 
 **[Run the offline demo](#local-streamlit-workspace)** · [Evaluation results](evaluations/improvement_evaluation_2026-12-21.md) · [Scoring methodology](evaluations/README.md)
 
+**Web backend:** [Docker, FastAPI and sign-in setup](docs/web-api.md). The API supports
+authenticated background research, per-user history and per-run provider keys. The
+browser frontend and live OAuth deployment are the next integration step.
+
 On 30 regression questions, the multi-agent workflow answered 76 of 87 required findings correctly (87.4%). The single-call baseline, which received a fixed retrieval plan, answered 74 correctly (85.1%). The hybrid router awaits live evaluation.
 
 ## Architecture

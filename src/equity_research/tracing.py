@@ -124,6 +124,10 @@ class ResearchTrace:
                 self.warnings.append(message)
                 logger.warning(message)
 
+    def protect_secrets(self, *values: str) -> None:
+        """Register request-scoped credentials before recording any input or output."""
+        self._secrets = sorted(set(self._secrets).union(filter(None, values)), key=len, reverse=True)
+
     def redact(self, value: Any) -> Any:
         """Recursively prepare trace data and mask configured secrets."""
         if isinstance(value, BaseModel):

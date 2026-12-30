@@ -1,0 +1,5 @@
+**
+!pyproject.toml
+!src/
+!src/equity_research/
+!src/equity_research/*.py

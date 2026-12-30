@@ -6,7 +6,7 @@ from collections.abc import Callable
 from threading import Lock
 from typing import Protocol, TypeVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 
 from equity_research.config import Settings
 from equity_research.models import ModelCall
@@ -48,10 +48,13 @@ def _retryable(exc: Exception) -> bool:
 class LiteLLMProvider:
     """Common chat interface with bounded recovery and local schema validation."""
 
-    def __init__(self, settings: Settings, completion: Callable | None = None):
+    def __init__(
+        self, settings: Settings, completion: Callable | None = None, *, api_key: SecretStr | None = None
+    ):
         """Initialize provider settings, the optional test stub and model-call records."""
         self.settings = settings
         self._completion = completion
+        self._api_key = api_key
         self.calls: list[ModelCall] = []
         self.spending = None
         self._lock = Lock()
@@ -118,6 +121,17 @@ class LiteLLMProvider:
             }
             if self.settings.api_base:
                 kwargs["api_base"] = self.settings.api_base
+            if self._api_key is not None:
+                kwargs["api_key"] = self._api_key.get_secret_value()
+                # BYOK cloud calls must not inherit a different endpoint from the host environment.
+                if not self.settings.api_base:
+                    endpoints = {
+                        "openai": "https://api.openai.com/v1",
+                        "anthropic": "https://api.anthropic.com",
+                    }
+                    prefix = self.settings.model.partition("/")[0]
+                    if prefix in endpoints:
+                        kwargs["api_base"] = endpoints[prefix]
 
             provider, _, model_name = self.settings.model.partition("/")
             if self.spending:
